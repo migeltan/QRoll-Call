@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AuthService } from '../../core/auth/auth.service';
+import { NETWORK_MESSAGE, isNetworkError } from '../staff/network-error';
 
 @Component({
   selector: 'app-login',
@@ -80,9 +81,11 @@ export class LoginComponent {
       await this.router.navigateByUrl('/staff/checkin');
     } catch (e) {
       this.error.set(
-        e instanceof Error && e.message === 'NOT_STAFF'
-          ? 'This account is not authorized as staff.'
-          : 'Invalid email or password.',
+        isNetworkError(e)
+          ? NETWORK_MESSAGE
+          : e instanceof Error && e.message === 'NOT_STAFF'
+            ? 'This account is not authorized as staff.'
+            : 'Invalid email or password.',
       );
     } finally {
       this.loading.set(false);

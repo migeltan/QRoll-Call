@@ -14,7 +14,8 @@ export class AttendeesService {
     const { data, error } = await supabase
       .from('attendees')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .retry(false); // fail fast when the server is down (the default retries for ~7 seconds)
     if (error) throw error;
     return (data ?? []) as Attendee[];
   }

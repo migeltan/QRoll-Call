@@ -2,6 +2,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthService } from '../../../core/auth/auth.service';
 import { StaffNavComponent } from '../staff-nav.component';
 import type { EventRow } from './event.model';
 import { EventsService } from './events.service';
@@ -44,7 +45,9 @@ import { describeExpiry, formatPH } from './expiry';
         </div>
         <div>
           <button mat-stroked-button type="button" (click)="reload()" [disabled]="loading()">Refresh</button>
-          <a mat-flat-button routerLink="/staff/events/new">New event</a>
+          @if (auth.isOrganizer()) {
+            <a mat-flat-button routerLink="/staff/events/new">New event</a>
+          }
         </div>
       </div>
 
@@ -55,7 +58,9 @@ import { describeExpiry, formatPH } from './expiry';
       @if (loading()) {
         <p class="muted">Loading events…</p>
       } @else if (!rows().length && !error()) {
-        <p class="muted">No events yet. Create one so attendees can register for it.</p>
+        <p class="muted">
+          {{ auth.isOrganizer() ? 'No events yet. Create one so attendees can register for it.' : 'No events yet. An organizer needs to create one.' }}
+        </p>
       } @else {
         <div class="grid">
           @for (e of rows(); track e.id) {
@@ -92,6 +97,7 @@ import { describeExpiry, formatPH } from './expiry';
 })
 export class EventsComponent implements OnInit {
   private readonly service = inject(EventsService);
+  protected readonly auth = inject(AuthService);
 
   readonly rows = signal<EventRow[]>([]);
   readonly loading = signal(false);

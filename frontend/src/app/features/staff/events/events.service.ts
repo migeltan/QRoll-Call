@@ -2,6 +2,7 @@
 // Talks to the create_event() and list_events() Postgres functions (see the events proposal).
 import { Injectable } from '@angular/core';
 import { supabase } from '../../../core/supabase/supabase.client';
+import { NETWORK_MESSAGE, isNetworkError } from '../network-error';
 import type { EventRow, NewEventInput } from './event.model';
 
 export class EventsError extends Error {
@@ -13,6 +14,7 @@ export class EventsError extends Error {
 
 function friendly(err: { code?: string; message?: string }): EventsError {
   const msg = err.message ?? '';
+  if (isNetworkError(err)) return new EventsError(NETWORK_MESSAGE);
   if (err.code === 'PGRST202' || err.code === '42883' || msg.includes('Could not find the function')) {
     return new EventsError(
       'Events are not set up in the database yet. Ask the Database owner to apply the events migration.',
