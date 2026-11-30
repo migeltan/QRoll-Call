@@ -1,0 +1,1 @@
+select email, qr_token from public.attendees order by created_at desc limit 5;

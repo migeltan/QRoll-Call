@@ -186,7 +186,7 @@ export class CheckinComponent implements AfterViewInit, OnDestroy {
             return { width: side, height: side };
           },
         },
-        (text) => void this.handle(text),
+        (text) => void this.handle(text, true),
         () => {},
       );
     } catch {
@@ -211,11 +211,20 @@ export class CheckinComponent implements AfterViewInit, OnDestroy {
     this.manualToken = '';
   }
 
-  private async handle(raw: string) {
+  private async handle(raw: string, fromCamera = false) {
     const token = raw.trim();
     const now = Date.now();
     // Ignore empty input and the camera re-reading the same code repeatedly.
-    if (!token || this.busy() || (token === this.lastToken && now - this.lastAt < 3000)) return;
+    if (!token || this.busy()) return;
+    // The camera keeps seeing the same QR while the server answers or the result card is open.
+    // Ignore it, so the first status (e.g. "Checked In") is not replaced by "Already checked in".
+    if (
+      fromCamera &&
+      token === this.lastToken &&
+      (this.result() !== null || now - this.lastAt < 8000)
+    ) {
+      return;
+    }
     this.lastToken = token;
     this.lastAt = now;
     this.busy.set(true);
@@ -231,6 +240,7 @@ export class CheckinComponent implements AfterViewInit, OnDestroy {
           : 'Could not reach the server. Try again.',
       );
     } finally {
+      this.lastAt = Date.now();
       this.busy.set(false);
     }
   }
