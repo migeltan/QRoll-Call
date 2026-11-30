@@ -5,6 +5,6 @@
 // protected by Row-Level Security. NEVER put the service_role key in this repo.
 export const environment = {
   production: true,
-  supabaseUrl: 'https://YOUR_PROJECT_REF.supabase.co',
-  supabaseAnonKey: 'YOUR_HOSTED_ANON_KEY',
+  supabaseUrl: 'https://edqzidbzeoqucjveumfe.supabase.co',
+  supabaseAnonKey: 'sb_publishable_Kfg-0zjAjXqPlkRV-fPyPQ_4IE7lN5n',
 };
