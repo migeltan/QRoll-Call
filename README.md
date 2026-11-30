@@ -6,14 +6,25 @@ Project 3 of Group 9, Polytechnic University of the Philippines (PUP), for the c
 
 ## 📚 Project Resources
 
-| Resource | Link |
-|---|---|
-| 🌐 Live app | https://qroll-call.pages.dev |
-| 📄 Project overview | [docs/PROJECT.md](docs/PROJECT.md) |
-| 🔀 Flowchart | [docs/flowchart.md](docs/flowchart.md) |
-| 🧪 Test log (stage verifications) | [docs/TEST_LOG.md](docs/TEST_LOG.md) |
-| 📑 Contracts between roles | [docs/CONTRACTS.md](docs/CONTRACTS.md) |
-| 💻 Source code | https://github.com/migeltan/QRoll-Call (main branch) |
+| Resource                          | Link                                                 |
+| --------------------------------- | ---------------------------------------------------- |
+| 🌐 Live app                       | https://qroll-call.pages.dev                         |
+| 📄 Project overview               | [docs/PROJECT.md](docs/PROJECT.md)                   |
+| 🔀 Flowchart                      | [docs/flowchart.md](docs/flowchart.md)               |
+| 🧪 Test log (stage verifications) | [docs/TEST_LOG.md](docs/TEST_LOG.md)                 |
+| 📑 Contracts between roles        | [docs/CONTRACTS.md](docs/CONTRACTS.md)               |
+| 💻 Source code                    | https://github.com/migeltan/QRoll-Call (main branch) |
+
+## 📸 Screenshots
+
+| Attendee side                                                                                | Staff side                                                                                           |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Registration form**                                                                        | **Check-in scanner**                                                                                 |
+| ![Registration form with the live ticket preview](docs/screenshots/01-registration-form.png) | ![Staff check-in scanner reading a QR code with the camera](docs/screenshots/04-checkin-scanner.png) |
+| **Pass issued**                                                                              |                                                                                                      |
+| ![Confirmation page after registering](docs/screenshots/02-pass-issued.png)                  |                                                                                                      |
+| **Ticket email**                                                                             |                                                                                                      |
+| ![Ticket email with the unique QR code](docs/screenshots/03-ticket-email.png)                |                                                                                                      |
 
 ## 💡 About the Project
 
@@ -23,20 +34,22 @@ Checking people in by hand at an event is slow, and paper lists get lost. QRoll 
 
 ## 👥 Who will use it
 
-| User | What they will do |
-|---|---|
-| Attendee | Fills out the registration form, receives a confirmation email with their QR ticket, and shows it at the entrance |
-| Organizer | Manages the registration list, monitors submissions, exports the attendee list, and reviews attendance |
-| Check-in Staff | Scans QR codes on event day and confirms attendees are marked as "Checked In" |
+| User           | What they will do                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Attendee       | Fills out the registration form, receives a confirmation email with their QR ticket, and shows it at the entrance |
+| Organizer      | Manages the registration list, monitors submissions, exports the attendee list, and reviews attendance            |
+| Check-in Staff | Scans QR codes on event day and confirms attendees are marked as "Checked In"                                     |
 
 ## ✨ Features
 
-**For attendees**
+**For attendewes**
+
 - Register with Full Name, Email Address, Organization and Contact Number (validated before submit)
 - A duplicate email is rejected with a clear message
 - Receive a confirmation email with a unique QR ticket
 
 **For organizers and check-in staff**
+
 - Staff sign-in (email + password), no sign-up page
 - Scanner page: camera scan, manual token entry, or a USB barcode scanner
 - Clear results: **Checked In**, **Already checked in** (with the first scan time) or **Invalid QR code**
@@ -54,12 +67,12 @@ Checking people in by hand at an event is slow, and paper lists get lost. QRoll 
 
 Access rules are enforced in the database with Row-Level Security (RLS), so they hold even if the frontend has a bug.
 
-| Rule | Example |
-|---|---|
-| The public can only register | Anyone can call `register_attendee()`, but nobody can read the attendee list |
-| Only staff read the list | A visitor can't open the attendee table, only signed-in staff can |
-| Only staff check people in | Calling `check_in()` without a staff account is denied |
-| Check-in is atomic and one-time | The second scan of a ticket never changes its original check-in time |
+| Rule                            | Example                                                                      |
+| ------------------------------- | ---------------------------------------------------------------------------- |
+| The public can only register    | Anyone can call `register_attendee()`, but nobody can read the attendee list |
+| Only staff read the list        | A visitor can't open the attendee table, only signed-in staff can            |
+| Only staff check people in      | Calling `check_in()` without a staff account is denied                       |
+| Check-in is atomic and one-time | The second scan of a ticket never changes its original check-in time         |
 
 ## ✅ Definition of Success
 
@@ -72,40 +85,40 @@ Access rules are enforced in the database with Row-Level Security (RLS), so they
 
 ## 📦 In Scope and Out of Scope
 
-| In scope (MVP) | Out of scope (for now) |
-|---|---|
-| Online registration form with required fields | Online payments or ticket sales |
-| Database storage of entries | Seat or table assignments |
-| Automatic unique QR code generation | Mobile app |
-| Automated confirmation email with QR ticket | Event schedule or reminder emails |
-| Check-in scanning and "Checked In" status | Walk-in registration on event day |
-| Test submission verification at every stage | Analytics dashboards beyond the attendance list |
+| In scope (MVP)                                | Out of scope (for now)                          |
+| --------------------------------------------- | ----------------------------------------------- |
+| Online registration form with required fields | Online payments or ticket sales                 |
+| Database storage of entries                   | Seat or table assignments                       |
+| Automatic unique QR code generation           | Mobile app                                      |
+| Automated confirmation email with QR ticket   | Event schedule or reminder emails               |
+| Check-in scanning and "Checked In" status     | Walk-in registration on event day               |
+| Test submission verification at every stage   | Analytics dashboards beyond the attendance list |
 
 ## 👥 Roles
 
-| # | Member | Role | Side | What they did |
-|---|---|---|---|---|
-| 1 | Tan, Migel | Project Lead / DevOps / Integration | Both (infrastructure) | Repo, hosted Supabase project, Cloudflare Pages, environment files, reviews and merges, end-to-end testing |
-| 2 | Panen, Niño | Database / Supabase | Backend | `attendees` table, RLS policies, `register_attendee()` and `check_in()`, storage bucket, seed data |
-| 3 | Baquing, Jaycee | QR Generation + Email Automation | Backend | `send-ticket` Edge Function: QR generation, ticket email, database webhook |
-| 4 | Aurel, Nicole | Registration Form + App Shell | Frontend | Registration form and validation, success page, app layout and theme |
-| 5 | Orate, Gwen | Staff Auth + Check-in Scanner | Frontend (plus one backend migration) | Staff login and route guard, scanner page, attendee list and CSV export, staff roles migration |
+| #   | Member          | Role                                | Side                                  | What they did                                                                                              |
+| --- | --------------- | ----------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 1   | Tan, Migel      | Project Lead / DevOps / Integration | Both (infrastructure)                 | Repo, hosted Supabase project, Cloudflare Pages, environment files, reviews and merges, end-to-end testing |
+| 2   | Panen, Niño     | Database / Supabase                 | Backend                               | `attendees` table, RLS policies, `register_attendee()` and `check_in()`, storage bucket, seed data         |
+| 3   | Baquing, Jaycee | QR Generation + Email Automation    | Backend                               | `send-ticket` Edge Function: QR generation, ticket email, database webhook                                 |
+| 4   | Aurel, Nicole   | Registration Form + App Shell       | Frontend                              | Registration form and validation, success page, app layout and theme                                       |
+| 5   | Orate, Gwen     | Staff Auth + Check-in Scanner       | Frontend (plus one backend migration) | Staff login and route guard, scanner page, attendee list and CSV export, staff roles migration             |
 
 ## 🧰 Technology Stack
 
-| Layer | Tool |
-|---|---|
-| Frontend | Angular 22 + Angular Material |
-| Database | Supabase Postgres |
-| Auth | Supabase Auth (email + password, staff only) |
-| File storage | Supabase Storage (`qr-codes` bucket) |
-| Access control | Postgres Row-Level Security (RLS) |
-| Custom logic | Postgres functions (RPC): `register_attendee`, `check_in`, `is_staff` |
-| QR + email | Supabase Edge Function (Deno) with `qrcode`, sending through Gmail SMTP (Resend also supported) |
-| Scanner | `html5-qrcode` (browser camera), manual entry, or a USB barcode scanner |
-| Hosting | Cloudflare Pages |
-| Version control | Git + GitHub |
-| Offline demo | Docker Desktop + Supabase CLI (local Supabase) |
+| Layer           | Tool                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| Frontend        | Angular 22 + Angular Material                                                                   |
+| Database        | Supabase Postgres                                                                               |
+| Auth            | Supabase Auth (email + password, staff only)                                                    |
+| File storage    | Supabase Storage (`qr-codes` bucket)                                                            |
+| Access control  | Postgres Row-Level Security (RLS)                                                               |
+| Custom logic    | Postgres functions (RPC): `register_attendee`, `check_in`, `is_staff`                           |
+| QR + email      | Supabase Edge Function (Deno) with `qrcode`, sending through Gmail SMTP (Resend also supported) |
+| Scanner         | `html5-qrcode` (browser camera), manual entry, or a USB barcode scanner                         |
+| Hosting         | Cloudflare Pages                                                                                |
+| Version control | Git + GitHub                                                                                    |
+| Offline demo    | Docker Desktop + Supabase CLI (local Supabase)                                                  |
 
 There is no separate backend server: Supabase provides the database, login, file storage and functions, and the rules live in the database.
 
@@ -123,12 +136,14 @@ QRoll-Call/
 You need: Node.js 22, Git and **Docker Desktop** (running), because the dev app talks to a local Supabase.
 
 **1. Get the code**
+
 ```
 git clone https://github.com/migeltan/QRoll-Call.git
 cd QRoll-Call
 ```
 
 **2. Start local Supabase**
+
 ```
 cd backend
 npm ci
@@ -137,14 +152,17 @@ npm run db:reset      # applies all migrations and the seed data
 ```
 
 **3. Start the frontend**
+
 ```
 cd ../frontend
 npm ci
 npm start
 ```
+
 The development environment file already points to the local Supabase, so there is nothing to configure. Open http://localhost:4200.
 
 **4. Create a staff account (to use the scanner)**
+
 1. Open Supabase Studio at http://127.0.0.1:54323 → Authentication → Users → Add user (tick Auto Confirm).
 2. In the SQL Editor run:
    ```sql
@@ -156,6 +174,7 @@ The development environment file already points to the local Supabase, so there 
 The seed adds three test attendees. Their QR tokens are `00000000-0000-0000-0000-00000000000a`, `...0b` and `...0c`, so you can test the scanner with the manual box.
 
 **Optional: send real ticket emails locally**
+
 1. Copy `backend/supabase/functions/.env.example` to `backend/supabase/functions/.env` and fill in the Gmail address and app password.
 2. In `backend/` run `npm run functions:serve` and leave it running.
 3. Register with an email you can read.
@@ -173,13 +192,13 @@ The seed adds three test attendees. Their QR tokens are `00000000-0000-0000-0000
 
 ## 🛠️ Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| `port is already allocated` on `db:start` | Another local Supabase project is running. Run `npx supabase stop --all` and try again |
-| `Docker Desktop is a prerequisite` or cannot find the Docker engine | Open Docker Desktop and wait until the engine is running |
-| Scanner says "Invalid QR code" | The ticket is old (the database was reset) or isn't from this system. Register a new attendee |
-| "This account is not authorized as staff" | The user is not in `staff_profiles`. Run the insert from the Setup step |
-| "Invalid email or password" for a correct password | The page shows this for any sign-in failure. Check the project URL and key in the environment file |
-| No ticket email arrives locally | `npm run functions:serve` must be running and `functions/.env` filled in. Check spam too |
-| Ticket email is in spam | Open it and click "Not spam" |
-| Blank page after `git pull` | Run `npm ci` again in `frontend/` |
+| Problem                                                             | Fix                                                                                                |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `port is already allocated` on `db:start`                           | Another local Supabase project is running. Run `npx supabase stop --all` and try again             |
+| `Docker Desktop is a prerequisite` or cannot find the Docker engine | Open Docker Desktop and wait until the engine is running                                           |
+| Scanner says "Invalid QR code"                                      | The ticket is old (the database was reset) or isn't from this system. Register a new attendee      |
+| "This account is not authorized as staff"                           | The user is not in `staff_profiles`. Run the insert from the Setup step                            |
+| "Invalid email or password" for a correct password                  | The page shows this for any sign-in failure. Check the project URL and key in the environment file |
+| No ticket email arrives locally                                     | `npm run functions:serve` must be running and `functions/.env` filled in. Check spam too           |
+| Ticket email is in spam                                             | Open it and click "Not spam"                                                                       |
+| Blank page after `git pull`                                         | Run `npm ci` again in `frontend/`                                                                  |
