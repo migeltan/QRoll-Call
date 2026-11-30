@@ -12,27 +12,85 @@ import type { CheckInResult } from '../../core/models/check-in.model';
 
 @Component({
   selector: 'app-checkin',
-  imports: [FormsModule, DatePipe, StaffNavComponent, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    FormsModule,
+    DatePipe,
+    StaffNavComponent,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   styles: [
     `
-      .page { max-width: 520px; margin: 0 auto; }
-      h1 { margin: 0 0 12px; font-size: 1.75rem; }
-      .reader { width: 100%; min-height: 80px; overflow: hidden; border-radius: var(--qc-radius-md); }
-      .frame { padding: 8px; margin-bottom: 16px; }
-      .qc-alert { margin: 0 0 12px; }
-      .busy { margin: 0 0 12px; font-weight: 600; }
-      .result { margin: 0 0 16px; padding: 18px; color: var(--qc-ink); }
-      .result h2 { margin: 0 0 4px; font-size: 1.5rem; }
-      .result p { margin: 2px 0; }
-      .result button { margin-top: 12px; background: var(--qc-surface); }
-      .ok { background: var(--qc-mint-soft); }
-      .dup { background: var(--qc-amber-soft); }
-      .bad { background: var(--qc-coral-soft); }
-      .manual-card { padding: 16px; }
-      .manual-card p { margin: 0 0 8px; color: var(--qc-ink-muted); }
-      .manual { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
-      .manual mat-form-field { flex: 1 1 200px; }
-      .manual button { height: 56px; }
+      .page {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 1.75rem;
+      }
+      .reader {
+        width: 100%;
+        min-height: 80px;
+        overflow: hidden;
+        border-radius: var(--qc-radius-md);
+      }
+      .frame {
+        padding: 8px;
+        margin-bottom: 16px;
+      }
+      .qc-alert {
+        margin: 0 0 12px;
+      }
+      .busy {
+        margin: 0 0 12px;
+        font-weight: 600;
+      }
+      .result {
+        margin: 0 0 16px;
+        padding: 18px;
+        color: var(--qc-ink);
+      }
+      .result h2 {
+        margin: 0 0 4px;
+        font-size: 1.5rem;
+      }
+      .result p {
+        margin: 2px 0;
+      }
+      .result button {
+        margin-top: 12px;
+        background: var(--qc-surface);
+      }
+      .ok {
+        background: var(--qc-mint-soft);
+      }
+      .dup {
+        background: var(--qc-amber-soft);
+      }
+      .bad {
+        background: var(--qc-coral-soft);
+      }
+      .manual-card {
+        padding: 16px;
+      }
+      .manual-card p {
+        margin: 0 0 8px;
+        color: var(--qc-ink-muted);
+      }
+      .manual {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .manual mat-form-field {
+        flex: 1 1 200px;
+      }
+      .manual button {
+        height: 56px;
+      }
     `,
   ],
   template: `
@@ -66,11 +124,11 @@ import type { CheckInResult } from '../../core/models/check-in.model';
           @switch (r.status) {
             @case ('checked_in') {
               <h2>Checked In</h2>
-              <p>{{ r.attendee?.full_name }} · {{ r.attendee?.organization }}</p>
+              <p>{{ r.attendee?.name }} · {{ r.attendee?.organization }}</p>
             }
             @case ('already_checked_in') {
               <h2>Already checked in</h2>
-              <p>{{ r.attendee?.full_name }} · {{ r.attendee?.organization }}</p>
+              <p>{{ r.attendee?.name }} · {{ r.attendee?.organization }}</p>
               <p>First scanned: {{ r.attendee?.checked_in_at | date: 'medium' }}</p>
             }
             @case ('invalid_token') {
@@ -132,7 +190,9 @@ export class CheckinComponent implements AfterViewInit, OnDestroy {
         () => {},
       );
     } catch {
-      this.error.set('Camera unavailable. Allow camera access (HTTPS is required) or use the box below.');
+      this.error.set(
+        'Camera unavailable. Allow camera access (HTTPS is required) or use the box below.',
+      );
     }
   }
 
@@ -166,7 +226,9 @@ export class CheckinComponent implements AfterViewInit, OnDestroy {
       navigator.vibrate?.(res.status === 'checked_in' ? 100 : [100, 80, 100]);
     } catch {
       this.error.set(
-        this.offline() ? "You're offline. Try again when the connection is back." : 'Could not reach the server. Try again.',
+        this.offline()
+          ? "You're offline. Try again when the connection is back."
+          : 'Could not reach the server. Try again.',
       );
     } finally {
       this.busy.set(false);

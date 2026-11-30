@@ -7,7 +7,7 @@ export interface CheckInResult {
   status: CheckInStatus;
   /** null when status is 'invalid_token' */
   attendee: {
-    full_name: string;
+    name: string;
     organization: string;
     checked_in_at: string | null;
   } | null;
